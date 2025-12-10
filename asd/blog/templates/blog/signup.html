@@ -1,0 +1,15 @@
+{% extends "blog/base.html" %}
+{% block title %}Cadastro{% endblock %}
+
+{% block content %}
+<h2>Cadastrar Usuário</h2>
+
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+
+    <button type="submit">Cadastrar</button>
+</form>
+
+<p>Já tem conta? <a href="{% url 'login' %}">Ir para login</a></p>
+{% endblock %}

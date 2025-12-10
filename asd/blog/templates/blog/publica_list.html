@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lista de Publicações</title>
+</head>
+<body>
+    <h1>Lista de Publicações</h1>
+    <a href="{% url 'blog_publica_create' %}">Criar Publicação</a>
+    <ul>
+        {% for publica in publicas %}
+        <li>
+            {{ publica.livro.titulo }} - {{ publica.autor.nome }}
+            <a href="{% url 'blog_publica_update' publica.pk %}">Editar</a>
+            <a href="{% url 'blog_publica_delete' publica.pk %}">Deletar</a>
+        </li>
+        {% endfor %}
+    </ul>
+</body>
+</html>

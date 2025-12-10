@@ -1,0 +1,39 @@
+{% extends "blog/base.html" %}
+{% block title %}Lista de Livros{% endblock %}
+
+{% block content %}
+<h1>Lista de Livros</h1>
+
+{% if user.has_perm "blog.add_livro" %}
+    <a href="{% url 'blog_livro_create' %}">Criar Livro</a>
+{% endif %}
+
+<ul>
+    {% for livro in page_obj %}
+        <li>
+            {{ livro.titulo }} - {{ livro.preco }} - {{ livro.editora.nome }}
+
+            {% if user.has_perm "blog.change_livro" %}
+                <a href="{% url 'blog_livro_update' livro.pk %}">Editar</a>
+            {% endif %}
+
+            {% if user.has_perm "blog.delete_livro" %}
+                <a href="{% url 'blog_livro_delete' livro.pk %}">Deletar</a>
+            {% endif %}
+        </li>
+    {% endfor %}
+</ul>
+
+<div>
+    {% if page_obj.has_previous %}
+        <a href="?page={{ page_obj.previous_page_number }}">Anterior</a>
+    {% endif %}
+
+    Página {{ page_obj.number }} de {{ page_obj.paginator.num_pages }}
+
+    {% if page_obj.has_next %}
+        <a href="?page={{ page_obj.next_page_number }}">Próxima</a>
+    {% endif %}
+</div>
+
+{% endblock %}
